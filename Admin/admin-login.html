@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | St. Andrew's Secondary School</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f5f7f6;
+            font-family: var(--font-body, Arial, sans-serif);
+        }
+
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 450px;
+            background: #ffffff;
+            padding: 45px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.10);
+            border-radius: 8px;
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .login-logo img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+        }
+
+        .login-box h1 {
+            text-align: center;
+            font-family: var(--font-display, Georgia, serif);
+            color: #123b2a;
+            margin-bottom: 10px;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 35px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            border: 1px solid #d8d8d8;
+            border-radius: 5px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #123b2a;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            background: #123b2a;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .login-button:hover {
+            opacity: 0.9;
+        }
+
+        #loginMessage {
+            display: none;
+            margin-top: 20px;
+            padding: 13px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .error-message {
+            background: #fdeaea;
+            color: #a11;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #123b2a;
+            text-decoration: none;
+        }
+
+        .back-home:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <main class="login-page">
+
+        <div class="login-box">
+
+
+            <!-- SCHOOL LOGO -->
+
+            <div class="login-logo">
+
+                <img
+                    src="UCC LOGO.PNG"
+                    alt="St. Andrew's Secondary School logo"
+                >
+
+            </div>
+
+
+            <p class="eyebrow dark" style="text-align:center;">
+                SCHOOL ADMINISTRATION
+            </p>
+
+
+            <h1>
+                Admin Login
+            </h1>
+
+
+            <p class="login-subtitle">
+                Sign in to manage school news and announcements.
+            </p>
+
+
+            <!-- LOGIN FORM -->
+
+            <form id="loginForm">
+
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter username"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter password"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="login-button"
+                >
+                    Sign In
+                </button>
+
+
+            </form>
+
+
+            <div id="loginMessage"></div>
+
+
+            <a
+                href="index.html"
+                class="back-home"
+            >
+                ← Back to School Website
+            </a>
+
+
+        </div>
+
+    </main>
+
+<script>
+
+    const loginForm = document.getElementById("loginForm");
+    const loginMessage = document.getElementById("loginMessage");
+
+    loginForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const username =
+            document.getElementById("username").value.trim();
+
+        const password =
+            document.getElementById("password").value;
+
+
+        // Clear previous message
+
+        loginMessage.style.display = "none";
+
+
+        try {
+
+            const response = await fetch(
+                "http://localhost:5000/api/admin/login",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+                }
+            );
+
+
+            const data = await response.json();
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.message ||
+                    "Invalid username or password."
+                );
+
+            }
+
+
+            // Save authentication token
+
+            sessionStorage.setItem(
+                "adminToken",
+                data.token
+            );
+
+
+            // Keep login status
+
+            sessionStorage.setItem(
+                "adminLoggedIn",
+                "true"
+            );
+
+
+            // Go to admin dashboard
+
+            window.location.href =
+                "admin.html";
+
+
+        } catch (error) {
+
+            console.error(
+                "Login error:",
+                error
+            );
+
+
+            loginMessage.style.display =
+                "block";
+
+            loginMessage.className =
+                "error-message";
+
+            loginMessage.textContent =
+                error.message ||
+                "Unable to connect to the server.";
+
+        }
+
+    });
+
+</script>
+
+</body>
+
+</html>

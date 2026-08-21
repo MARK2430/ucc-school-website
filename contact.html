@@ -1,0 +1,1405 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Contact St. Andrew's Secondary School (UCC), Bo, Sierra Leone."
+    >
+
+    <title>Contact Us | St. Andrew's Secondary School (UCC)</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* =====================================================
+           CONTACT PAGE
+           ===================================================== */
+
+        .contact-page {
+            background: #f7f8f6;
+        }
+
+        /* HERO */
+
+        .contact-hero {
+            position: relative;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background:
+                linear-gradient(
+                    rgba(8, 45, 31, 0.88),
+                    rgba(8, 45, 31, 0.82)
+                ),
+                url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85")
+                center/cover no-repeat;
+        }
+
+        .contact-hero-content {
+            max-width: 760px;
+            color: #fff;
+            padding: 80px 0;
+        }
+
+        .contact-hero .eyebrow {
+            color: #d9b76d;
+            letter-spacing: 0.14em;
+        }
+
+        .contact-hero h1 {
+            font-family: var(--font-display, "Playfair Display", serif);
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            line-height: 1.05;
+            margin: 18px 0;
+            color: #fff;
+        }
+
+        .contact-hero p {
+            max-width: 680px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,.88);
+        }
+
+        /* INTRO */
+
+        .contact-intro {
+            padding: 90px 0 60px;
+        }
+
+        .contact-intro-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.5fr;
+            gap: 70px;
+            align-items: start;
+        }
+
+        .contact-number {
+            font-family: "Playfair Display", serif;
+            font-size: 5rem;
+            line-height: 1;
+            color: #123b2a;
+            opacity: .18;
+        }
+
+        .contact-intro h2 {
+            font-family: var(--font-display, "Playfair Display", serif);
+            font-size: clamp(2rem, 4vw, 3.4rem);
+            line-height: 1.15;
+            color: #123b2a;
+            margin: 10px 0 20px;
+        }
+
+        .contact-intro p {
+            color: #5d665f;
+            line-height: 1.8;
+            max-width: 760px;
+        }
+
+        /* CONTACT CARDS */
+
+        .contact-information {
+            padding: 30px 0 90px;
+        }
+
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .contact-card-new {
+            background: #fff;
+            border: 1px solid #e4e8e4;
+            padding: 34px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.04);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .contact-card-new:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 40px rgba(0,0,0,.08);
+        }
+
+        .contact-card-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #123b2a;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .08em;
+            margin-bottom: 25px;
+        }
+
+        .contact-card-new h3 {
+            font-family: "Playfair Display", serif;
+            color: #123b2a;
+            font-size: 1.55rem;
+            margin: 8px 0 14px;
+        }
+
+        .contact-card-new p {
+            color: #667069;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .contact-card-new a {
+            color: #123b2a;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .contact-card-new a:hover {
+            text-decoration: underline;
+        }
+
+        /* FORM SECTION */
+
+        .contact-form-section {
+            background: #123b2a;
+            padding: 100px 0;
+            color: #fff;
+        }
+
+        .contact-form-grid {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .contact-form-intro h2 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(2.2rem, 4vw, 3.5rem);
+            line-height: 1.1;
+            margin: 15px 0 20px;
+        }
+
+        .contact-form-intro p {
+            color: rgba(255,255,255,.78);
+            line-height: 1.8;
+        }
+
+        .contact-form-intro .eyebrow {
+            color: #d9b76d;
+        }
+
+        .contact-form {
+            background: #fff;
+            padding: 38px;
+            border-radius: 10px;
+            color: #222;
+            box-shadow: 0 20px 60px rgba(0,0,0,.18);
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .contact-form label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #243028;
+        }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #d8ddd9;
+            border-radius: 5px;
+            padding: 14px 15px;
+            font-family: inherit;
+            font-size: 1rem;
+            background: #fff;
+            color: #222;
+            outline: none;
+        }
+
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            border-color: #123b2a;
+            box-shadow: 0 0 0 3px rgba(18,59,42,.08);
+        }
+
+        .contact-form textarea {
+            min-height: 160px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            border: none;
+            cursor: pointer;
+        }
+
+        .form-message {
+            margin-top: 15px;
+            font-weight: 600;
+            min-height: 20px;
+        }
+
+        /* LOCATION */
+
+        .location-section {
+            padding: 100px 0;
+            background: #f7f8f6;
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .location-content h2 {
+            font-family: "Playfair Display", serif;
+            color: #123b2a;
+            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            line-height: 1.1;
+            margin: 15px 0 20px;
+        }
+
+        .location-content p {
+            color: #667069;
+            line-height: 1.8;
+        }
+
+        .address-box {
+            background: #fff;
+            border-left: 4px solid #123b2a;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,.05);
+        }
+
+        .address-box strong {
+            display: block;
+            color: #123b2a;
+            line-height: 1.8;
+        }
+
+        .map-box {
+            min-height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            background:
+                linear-gradient(
+                    rgba(18,59,42,.88),
+                    rgba(18,59,42,.88)
+                ),
+                url("https://images.unsplash.com/photo-1524666041070-9c876415a7a2?auto=format&fit=crop&w=1200&q=85")
+                center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            padding: 30px;
+        }
+
+        .map-box h3 {
+            font-family: "Playfair Display", serif;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .map-box p {
+            color: rgba(255,255,255,.82);
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        /* HOURS */
+
+        .visit-section {
+            padding: 90px 0;
+            background: #fff;
+        }
+
+        .visit-heading {
+            max-width: 700px;
+            margin-bottom: 45px;
+        }
+
+        .visit-heading h2 {
+            font-family: "Playfair Display", serif;
+            color: #123b2a;
+            font-size: clamp(2.2rem, 4vw, 3.3rem);
+            margin: 12px 0;
+        }
+
+        .visit-heading p {
+            color: #667069;
+            line-height: 1.8;
+        }
+
+        .visit-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .visit-card {
+            padding: 30px;
+            background: #f7f8f6;
+            border: 1px solid #e5e9e6;
+        }
+
+        .visit-card span {
+            color: #123b2a;
+            font-weight: 800;
+            font-size: .8rem;
+            letter-spacing: .12em;
+        }
+
+        .visit-card h3 {
+            font-family: "Playfair Display", serif;
+            color: #123b2a;
+            margin: 12px 0;
+        }
+
+        .visit-card p {
+            color: #667069;
+            line-height: 1.7;
+        }
+
+        /* FINAL CTA */
+
+        .contact-final {
+            background: #0b2b1e;
+            padding: 90px 20px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .contact-final h2 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(2.3rem, 5vw, 4rem);
+            margin: 15px auto;
+        }
+
+        .contact-final p {
+            max-width: 650px;
+            margin: 0 auto 30px;
+            color: rgba(255,255,255,.78);
+            line-height: 1.8;
+        }
+
+        .contact-final .eyebrow {
+            color: #d9b76d;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+
+            .contact-intro-grid,
+            .contact-form-grid,
+            .location-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .contact-cards,
+            .visit-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-number {
+                font-size: 3.5rem;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .contact-hero {
+                min-height: 430px;
+            }
+
+            .contact-hero-content {
+                padding: 60px 0;
+            }
+
+            .contact-form {
+                padding: 25px;
+            }
+
+            .contact-intro,
+            .contact-information,
+            .contact-form-section,
+            .location-section,
+            .visit-section {
+                padding-top: 65px;
+                padding-bottom: 65px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="contact-page">
+
+
+    <!-- =====================================================
+         TOP BAR
+         ===================================================== -->
+
+    <div class="top-bar">
+
+        <div class="container top-bar-inner">
+
+            <div class="top-bar-left">
+
+                <span>
+                    St. Andrew's Secondary School (UCC)
+                </span>
+
+                <span class="top-divider">|</span>
+
+                <span>
+                    Bo, Sierra Leone
+                </span>
+
+            </div>
+
+            <div class="top-bar-right">
+
+                <a href="tel:+23276655441">
+                    +232 76 655441
+                </a>
+
+                <span class="top-divider">|</span>
+
+                <a href="osasa.html">
+                    OSASA Alumni
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <header class="site-header" id="siteHeader">
+
+        <div class="container nav-container">
+
+            <a href="index.html" class="school-brand">
+
+                <div class="school-logo">
+
+                    <img
+                        src="UCC LOGO.PNG"
+                        alt="St. Andrew's Secondary School UCC logo"
+                    >
+
+                </div>
+
+                <div class="school-name">
+
+                    <strong>
+                        St. Andrew's
+                    </strong>
+
+                    <span>
+                        Secondary School (UCC)
+                    </span>
+
+                    <small>
+                        Bo, Sierra Leone
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open navigation"
+                aria-expanded="false"
+            >
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+
+            <nav
+                class="main-nav"
+                id="mainNav"
+                aria-label="Main navigation"
+            >
+
+                <a href="index.html">Home</a>
+
+                <a href="about.html">About</a>
+
+                <a href="academics.html">Academics</a>
+
+                <a href="admissions.html">Admissions</a>
+
+                <a href="student-life.html">Student Life</a>
+
+                <a href="news.html">News</a>
+
+                <a href="gallery.html">Gallery</a>
+
+                <a href="osasa.html">OSASA</a>
+
+                <a
+                    href="contact.html"
+                    class="active"
+                >
+                    Contact
+                </a>
+
+                <a
+                    href="admissions.html"
+                    class="nav-apply"
+                >
+                    Apply Now
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN
+         ===================================================== -->
+
+    <main>
+
+
+        <!-- HERO -->
+
+        <section class="contact-hero">
+
+            <div class="container">
+
+                <div class="contact-hero-content reveal">
+
+                    <p class="eyebrow">
+                        CONTACT ST. ANDREW'S
+                    </p>
+
+                    <h1>
+                        We are here<br>
+                        to hear from you.
+                    </h1>
+
+                    <p>
+                        Whether you are a parent, student,
+                        prospective student, alumnus or member
+                        of our wider community, our school
+                        administration is ready to assist you.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTRO -->
+
+        <section class="contact-intro">
+
+            <div class="container">
+
+                <div class="contact-intro-grid">
+
+                    <div class="reveal">
+
+                        <div class="contact-number">
+                            01
+                        </div>
+
+                    </div>
+
+                    <div class="reveal">
+
+                        <p class="eyebrow dark">
+                            GET IN TOUCH
+                        </p>
+
+                        <h2>
+                            Connect with
+                            St. Andrew's.
+                        </h2>
+
+                        <p>
+                            St. Andrew's Secondary School (UCC)
+                            welcomes communication from families,
+                            students, alumni and the wider community.
+                        </p>
+
+                        <p>
+                            For admissions, academic information,
+                            student matters, alumni enquiries or
+                            general communication, please use the
+                            contact information below.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT INFORMATION -->
+
+        <section class="contact-information">
+
+            <div class="container">
+
+                <div class="contact-cards">
+
+
+                    <article class="contact-card-new reveal">
+
+                        <div class="contact-card-icon">
+                            TEL
+                        </div>
+
+                        <p class="eyebrow dark">
+                            PHONE
+                        </p>
+
+                        <h3>
+                            Call the School
+                        </h3>
+
+                        <p>
+                            Speak directly with the school
+                            administration for official enquiries.
+                        </p>
+
+                        <a href="tel:+23276655441">
+                            +232 76 655441 →
+                        </a>
+
+                    </article>
+
+
+                    <article class="contact-card-new reveal">
+
+                        <div class="contact-card-icon">
+                            LOC
+                        </div>
+
+                        <p class="eyebrow dark">
+                            LOCATION
+                        </p>
+
+                        <h3>
+                            Visit Us
+                        </h3>
+
+                        <p>
+                            Our school campus is located at
+                            Coronation Field in Bo.
+                        </p>
+
+                        <strong>
+                            Coronation Field<br>
+                            Bo, Sierra Leone
+                        </strong>
+
+                    </article>
+
+
+                    <article class="contact-card-new reveal">
+
+                        <div class="contact-card-icon">
+                            SA
+                        </div>
+
+                        <p class="eyebrow dark">
+                            ALUMNI
+                        </p>
+
+                        <h3>
+                            OSASA
+                        </h3>
+
+                        <p>
+                            Former students can remain connected
+                            through the Old St. Andrew's Student
+                            Association.
+                        </p>
+
+                        <a href="osasa.html">
+                            Visit OSASA →
+                        </a>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT FORM -->
+
+        <section class="contact-form-section">
+
+            <div class="container">
+
+                <div class="contact-form-grid">
+
+
+                    <div class="contact-form-intro reveal">
+
+                        <p class="eyebrow">
+                            SEND AN ENQUIRY
+                        </p>
+
+                        <h2>
+                            How can
+                            we help?
+                        </h2>
+
+                        <p>
+                            Send a message to St. Andrew's
+                            Secondary School using the form.
+                        </p>
+
+                        <p>
+                            Please provide accurate contact
+                            information so the school can
+                            respond to your enquiry.
+                        </p>
+
+                    </div>
+
+
+                    <form
+                        class="contact-form reveal"
+                        id="contactForm"
+                    >
+
+                        <div class="form-group">
+
+                            <label for="fullName">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="fullName"
+                                name="fullName"
+                                placeholder="Enter your full name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="email">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email address"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="phone">
+                                Phone Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="Enter your phone number"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="subject">
+                                Enquiry Type
+                            </label>
+
+                            <select
+                                id="subject"
+                                name="subject"
+                                required
+                            >
+
+                                <option value="">
+                                    Select an enquiry type
+                                </option>
+
+                                <option value="admissions">
+                                    Admissions
+                                </option>
+
+                                <option value="academic">
+                                    Academic Information
+                                </option>
+
+                                <option value="student">
+                                    Student Enquiry
+                                </option>
+
+                                <option value="alumni">
+                                    Alumni / OSASA
+                                </option>
+
+                                <option value="general">
+                                    General Enquiry
+                                </option>
+
+                                <option value="other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="message">
+                                Your Message
+                            </label>
+
+                            <textarea
+                                id="message"
+                                name="message"
+                                placeholder="Write your message here..."
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >
+                            Send Enquiry
+                        </button>
+
+
+                        <p
+                            id="formMessage"
+                            class="form-message"
+                            aria-live="polite"
+                        ></p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOCATION -->
+
+        <section class="location-section">
+
+            <div class="container">
+
+                <div class="location-grid">
+
+
+                    <div class="location-content reveal">
+
+                        <p class="eyebrow dark">
+                            FIND US
+                        </p>
+
+                        <h2>
+                            Visit our
+                            school.
+                        </h2>
+
+                        <p>
+                            St. Andrew's Secondary School (UCC)
+                            is located at Coronation Field,
+                            Bo, Sierra Leone.
+                        </p>
+
+                        <div class="address-box">
+
+                            <strong>
+                                St. Andrew's Secondary School (UCC)
+                            </strong>
+
+                            <strong>
+                                Coronation Field<br>
+                                Bo, Sierra Leone
+                            </strong>
+
+                        </div>
+
+                        <a
+                            href="https://www.google.com/maps/search/?api=1&query=St.+Andrew's+Secondary+School+Bo+Sierra+Leone"
+                            target="_blank"
+                            rel="noopener"
+                            class="btn btn-primary"
+                        >
+                            Open Google Maps
+                        </a>
+
+                    </div>
+
+
+                    <div class="map-box reveal">
+
+                        <div>
+
+                            <div class="map-marker">
+                                SA
+                            </div>
+
+                            <h3>
+                                St. Andrew's Secondary School
+                            </h3>
+
+                            <p>
+                                Coronation Field<br>
+                                Bo, Sierra Leone
+                            </p>
+
+                            <a
+                                href="https://www.google.com/maps/search/?api=1&query=St.+Andrew's+Secondary+School+Bo+Sierra+Leone"
+                                target="_blank"
+                                rel="noopener"
+                                class="btn btn-outline"
+                            >
+                                View Location
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- VISIT INFORMATION -->
+
+        <section class="visit-section">
+
+            <div class="container">
+
+                <div class="visit-heading reveal">
+
+                    <p class="eyebrow dark">
+                        SCHOOL INFORMATION
+                    </p>
+
+                    <h2>
+                        Before you visit.
+                    </h2>
+
+                    <p>
+                        For official school matters, contacting
+                        the administration ahead of your visit
+                        is recommended.
+                    </p>
+
+                </div>
+
+
+                <div class="visit-grid">
+
+
+                    <article class="visit-card reveal">
+
+                        <span>
+                            01
+                        </span>
+
+                        <h3>
+                            Call Ahead
+                        </h3>
+
+                        <p>
+                            Contact the school administration
+                            before visiting to confirm the
+                            appropriate arrangements.
+                        </p>
+
+                    </article>
+
+
+                    <article class="visit-card reveal">
+
+                        <span>
+                            02
+                        </span>
+
+                        <h3>
+                            State Your Enquiry
+                        </h3>
+
+                        <p>
+                            Clearly explain your reason for
+                            contacting the school so the
+                            appropriate person can assist you.
+                        </p>
+
+                    </article>
+
+
+                    <article class="visit-card reveal">
+
+                        <span>
+                            03
+                        </span>
+
+                        <h3>
+                            Alumni Connection
+                        </h3>
+
+                        <p>
+                            Former students can visit the OSASA
+                            page to learn how to remain connected
+                            with the school community.
+                        </p>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL CTA -->
+
+        <section class="contact-final">
+
+            <div class="container reveal">
+
+                <p class="eyebrow">
+                    ST. ANDREW'S • BO
+                </p>
+
+                <h2>
+                    We look forward
+                    to hearing from you.
+                </h2>
+
+                <p>
+                    Stay connected with St. Andrew's Secondary
+                    School and its growing community.
+                </p>
+
+                <div class="contact-buttons">
+
+                    <a
+                        href="tel:+23276655441"
+                        class="btn btn-primary"
+                    >
+                        Call the School
+                    </a>
+
+                    <a
+                        href="admissions.html"
+                        class="btn btn-outline"
+                    >
+                        Explore Admissions
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-grid">
+
+            <div class="footer-school">
+
+                <a
+                    href="index.html"
+                    class="school-brand"
+                >
+
+                    <div class="school-logo">
+
+                        <img
+                            src="UCC LOGO.PNG"
+                            alt="St. Andrew's Secondary School logo"
+                        >
+
+                    </div>
+
+                    <div class="school-name">
+
+                        <strong>
+                            St. Andrew's
+                        </strong>
+
+                        <span>
+                            Secondary School (UCC)
+                        </span>
+
+                        <small>
+                            Bo, Sierra Leone
+                        </small>
+
+                    </div>
+
+                </a>
+
+                <p>
+                    Nurturing excellence, character and
+                    leadership since 1954.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>
+                    Explore
+                </h4>
+
+                <a href="index.html">Home</a>
+
+                <a href="about.html">About Us</a>
+
+                <a href="academics.html">Academics</a>
+
+                <a href="admissions.html">Admissions</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>
+                    Community
+                </h4>
+
+                <a href="student-life.html">Student Life</a>
+
+                <a href="news.html">News</a>
+
+                <a href="gallery.html">Gallery</a>
+
+                <a href="osasa.html">OSASA</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>
+                    Contact
+                </h4>
+
+                <p>
+                    Coronation Field<br>
+                    Bo, Sierra Leone
+                </p>
+
+                <a href="tel:+23276655441">
+                    +232 76 655441
+                </a>
+
+                <a href="contact.html">
+                    Contact the School
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="container footer-bottom">
+
+            <p>
+                © <span data-current-year></span>
+                St. Andrew's Secondary School (UCC), Bo.
+                All Rights Reserved.
+            </p>
+
+            <p>
+                School website concept.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- MASTER JAVASCRIPT -->
+
+    <script src="main.js"></script>
+
+
+    <!-- CONTACT FORM -->
+
+<script>
+const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
+
+contactForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    formMessage.textContent = "Sending your enquiry...";
+    formMessage.style.color = "#123b2a";
+
+    const enquiryData = {
+        fullName: document.getElementById("fullName").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        subject: document.getElementById("subject").value,
+        message: document.getElementById("message").value.trim()
+    };
+
+    try {
+
+        console.log("Sending enquiry to backend...");
+        console.log(enquiryData);
+
+        const response = await fetch(
+            "http://localhost:5000/api/contact",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(enquiryData)
+            }
+        );
+
+        const data = await response.json();
+
+        console.log("Backend response:", data);
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Failed to send enquiry."
+            );
+        }
+
+        formMessage.textContent = data.message;
+        formMessage.style.color = "#123b2a";
+
+        contactForm.reset();
+
+    } catch (error) {
+
+        console.error(
+            "Contact form error:",
+            error
+        );
+
+        formMessage.textContent =
+            "Unable to send your enquiry. Please try again.";
+
+        formMessage.style.color = "#b42318";
+    }
+
+});
+</script>
+</body>
+
+</html>
+

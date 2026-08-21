@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Admin Dashboard | St. Andrew's Secondary School
+    </title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .admin-page {
+            padding: 160px 20px 80px;
+            min-height: 100vh;
+            background: #f5f7f6;
+        }
+
+        .admin-container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .admin-header {
+            margin-bottom: 25px;
+        }
+
+        .admin-header h1 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .admin-header p {
+            color: var(--muted);
+        }
+
+        .admin-card {
+            background: #fff;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-sm);
+            border-radius: 8px;
+        }
+
+        .admin-card h2 {
+            font-family: var(--font-display);
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        .admin-button {
+            background: #123b2a;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .admin-button:hover {
+            opacity: 0.9;
+        }
+
+        .admin-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .logout-button {
+            background: #555;
+            margin-bottom: 30px;
+        }
+
+        .delete-button {
+            margin-top: 15px;
+            background: #a11;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .delete-button:hover {
+            opacity: 0.85;
+        }
+
+        #message {
+            margin-top: 20px;
+            padding: 15px;
+            display: none;
+            border-radius: 5px;
+        }
+
+        .success {
+            background: #e6f4ea;
+            color: #1e6b35;
+        }
+
+        .error {
+            background: #fdeaea;
+            color: #a11;
+        }
+
+        .news-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .news-item {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 6px;
+            background: #fff;
+        }
+
+        .news-item h3 {
+            margin-bottom: 8px;
+        }
+
+        .news-item small {
+            color: #777;
+        }
+
+        .news-item p {
+            line-height: 1.7;
+        }
+
+        .news-item-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin: 15px 0;
+            display: block;
+        }
+
+        .image-preview {
+            display: none;
+            width: 100%;
+            max-width: 500px;
+            max-height: 300px;
+            object-fit: cover;
+            margin-top: 15px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+
+        .upload-info {
+            display: block;
+            margin-top: 8px;
+            color: #777;
+            font-size: 0.85rem;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         LOGIN PROTECTION
+         ===================================================== -->
+
+    <script>
+
+        const adminToken =
+            sessionStorage.getItem("adminToken");
+
+        const adminLoggedIn =
+            sessionStorage.getItem("adminLoggedIn");
+
+
+        if (
+            adminLoggedIn !== "true" ||
+            !adminToken
+        ) {
+
+            window.location.href =
+                "admin-login.html";
+
+        }
+
+    </script>
+
+
+    <main class="admin-page">
+
+        <div class="admin-container">
+
+
+            <!-- =================================================
+                 HEADER
+                 ================================================= -->
+
+            <div class="admin-header">
+
+                <p class="eyebrow dark">
+                    SCHOOL ADMINISTRATION
+                </p>
+
+                <h1>
+                    News Management
+                </h1>
+
+                <p>
+                    Create and manage announcements for
+                    St. Andrew's Secondary School.
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 LOGOUT
+                 ================================================= -->
+
+            <button
+                type="button"
+                class="admin-button logout-button"
+                onclick="logoutAdmin()"
+            >
+                Logout
+            </button>
+
+
+            <!-- =================================================
+                 CREATE NEWS
+                 ================================================= -->
+
+            <div class="admin-card">
+
+                <h2>
+                    Publish New Announcement
+                </h2>
+
+
+                <form id="newsForm">
+
+
+                    <!-- TITLE -->
+
+                    <div class="form-group">
+
+                        <label for="title">
+                            News Title
+                        </label>
+
+                        <input
+                            type="text"
+                            id="title"
+                            placeholder="Enter news title"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- CONTENT -->
+
+                    <div class="form-group">
+
+                        <label for="content">
+                            News Content
+                        </label>
+
+                        <textarea
+                            id="content"
+                            placeholder="Write the announcement here..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- IMAGE -->
+
+                    <div class="form-group">
+
+                        <label for="image">
+                            News Image
+                        </label>
+
+                        <input
+                            type="file"
+                            id="image"
+                            accept="image/jpeg,image/png,image/webp"
+                        >
+
+                        <small class="upload-info">
+                            JPG, PNG or WEBP. Maximum size: 5MB.
+                        </small>
+
+
+                        <img
+                            id="imagePreview"
+                            class="image-preview"
+                            alt="Selected image preview"
+                        >
+
+                    </div>
+
+
+                    <!-- AUTHOR -->
+
+                    <div class="form-group">
+
+                        <label for="author">
+                            Author
+                        </label>
+
+                        <input
+                            type="text"
+                            id="author"
+                            value="St. Andrew's Secondary School"
+                        >
+
+                    </div>
+
+
+                    <!-- PUBLISH -->
+
+                    <button
+                        type="submit"
+                        id="publishButton"
+                        class="admin-button"
+                    >
+                        Publish News
+                    </button>
+
+
+                </form>
+
+
+                <div id="message"></div>
+
+            </div>
+
+
+            <!-- =================================================
+                 EXISTING NEWS
+                 ================================================= -->
+
+            <div class="admin-card">
+
+                <h2>
+                    Published News
+                </h2>
+
+
+                <div
+                    id="newsList"
+                    class="news-list"
+                >
+
+                    <p>
+                        Loading news...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
+    <script>
+
+const API_URL = "http://localhost:5000/api/news";
+
+const newsForm = document.getElementById("newsForm");
+const message = document.getElementById("message");
+const newsList = document.getElementById("newsList");
+const imageInput = document.getElementById("image");
+const imagePreview = document.getElementById("imagePreview");
+const publishButton = document.getElementById("publishButton");
+
+
+// =====================================================
+// GET ADMIN TOKEN
+// =====================================================
+
+function getToken() {
+
+    return sessionStorage.getItem("adminToken");
+
+}
+
+
+// =====================================================
+// IMAGE PREVIEW
+// =====================================================
+
+imageInput.addEventListener("change", function () {
+
+    const file = imageInput.files[0];
+
+    if (!file) {
+
+        imagePreview.src = "";
+        imagePreview.style.display = "none";
+
+        return;
+
+    }
+
+
+    if (file.size > 5 * 1024 * 1024) {
+
+        alert("Image is too large. Maximum size is 5MB.");
+
+        imageInput.value = "";
+        imagePreview.src = "";
+        imagePreview.style.display = "none";
+
+        return;
+
+    }
+
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+
+    if (!allowedTypes.includes(file.type)) {
+
+        alert("Please select a JPG, PNG or WEBP image.");
+
+        imageInput.value = "";
+        imagePreview.src = "";
+        imagePreview.style.display = "none";
+
+        return;
+
+    }
+
+
+    const reader = new FileReader();
+
+
+    reader.onload = function (event) {
+
+        imagePreview.src = event.target.result;
+        imagePreview.style.display = "block";
+
+    };
+
+
+    reader.readAsDataURL(file);
+
+});
+
+
+// =====================================================
+// PUBLISH NEWS
+// =====================================================
+
+newsForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+
+    const token = getToken();
+
+
+    if (!token) {
+
+        alert("Your admin session has expired. Please login again.");
+
+        logoutAdmin();
+
+        return;
+
+    }
+
+
+    const title =
+        document.getElementById("title").value.trim();
+
+
+    const content =
+        document.getElementById("content").value.trim();
+
+
+    const author =
+        document.getElementById("author").value.trim();
+
+
+    const imageFile =
+        imageInput.files[0];
+
+
+    // =================================================
+    // VALIDATION
+    // =================================================
+
+    if (!title) {
+
+        showMessage(
+            "Please enter a news title.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (!content) {
+
+        showMessage(
+            "Please enter the news content.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    if (
+        imageFile &&
+        imageFile.size > 5 * 1024 * 1024
+    ) {
+
+        showMessage(
+            "Image is too large. Maximum size is 5MB.",
+            "error"
+        );
+
+        return;
+
+    }
+
+
+    try {
+
+        publishButton.disabled = true;
+        publishButton.textContent = "Publishing...";
+
+
+        // =================================================
+        // CONVERT IMAGE TO BASE64
+        // =================================================
+
+        let imageBase64 = "";
+
+
+        if (imageFile) {
+
+            imageBase64 =
+                await convertImageToBase64(imageFile);
+
+        }
+
+
+        // =================================================
+        // CREATE JSON DATA
+        // =================================================
+
+        const newsData = {
+
+            title: title,
+
+            content: content,
+
+            author:
+                author ||
+                "St. Andrew's Secondary School",
+
+            image: imageBase64
+
+        };
+
+
+        console.log("Sending news data:", {
+            title: newsData.title,
+            contentLength: newsData.content.length,
+            author: newsData.author,
+            hasImage: !!newsData.image
+        });
+
+
+        // =================================================
+        // SEND JSON TO BACKEND
+        // =================================================
+
+        const response = await fetch(API_URL, {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type": "application/json",
+
+                "Authorization":
+                    "Bearer " + token
+
+            },
+
+            body:
+                JSON.stringify(newsData)
+
+        });
+
+
+        const responseText =
+            await response.text();
+
+
+        console.log(
+            "Server response:",
+            responseText
+        );
+
+
+        let data;
+
+
+        try {
+
+            data =
+                JSON.parse(responseText);
+
+        } catch (error) {
+
+            throw new Error(
+                "The server returned an invalid response."
+            );
+
+        }
+
+
+        // =================================================
+        // AUTH ERROR
+        // =================================================
+
+        if (
+            response.status === 401 ||
+            response.status === 403
+        ) {
+
+            alert(
+                "Your admin session has expired. Please login again."
+            );
+
+            logoutAdmin();
+
+            return;
+
+        }
+
+
+        // =================================================
+        // SERVER ERROR
+        // =================================================
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message ||
+                "Failed to publish news."
+            );
+
+        }
+
+
+        // =================================================
+        // SUCCESS
+        // =================================================
+
+        showMessage(
+            "News published successfully!",
+            "success"
+        );
+
+
+        // Reset form
+
+        newsForm.reset();
+
+
+        document.getElementById("author").value =
+            "St. Andrew's Secondary School";
+
+
+        imagePreview.src = "";
+
+        imagePreview.style.display = "none";
+
+
+        // Reload news
+
+        await loadNews();
+
+
+    } catch (error) {
+
+        console.error(
+            "Publish error:",
+            error
+        );
+
+
+        showMessage(
+            "Failed to publish news: " +
+            error.message,
+            "error"
+        );
+
+
+    } finally {
+
+        publishButton.disabled = false;
+
+        publishButton.textContent =
+            "Publish News";
+
+    }
+
+});
+
+
+// =====================================================
+// CONVERT IMAGE TO BASE64
+// =====================================================
+
+function convertImageToBase64(file) {
+
+    return new Promise((resolve, reject) => {
+
+        const reader = new FileReader();
+
+
+        reader.onload = function () {
+
+            resolve(reader.result);
+
+        };
+
+
+        reader.onerror = function () {
+
+            reject(
+                new Error(
+                    "Could not read the image."
+                )
+            );
+
+        };
+
+
+        reader.readAsDataURL(file);
+
+    });
+
+}
+
+
+// =====================================================
+// SHOW MESSAGE
+// =====================================================
+
+function showMessage(text, type) {
+
+    message.className = type;
+
+    message.textContent = text;
+
+    message.style.display = "block";
+
+}
+
+
+// =====================================================
+// LOAD NEWS
+// =====================================================
+
+async function loadNews() {
+
+    try {
+
+        const response =
+            await fetch(API_URL);
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Could not load news."
+            );
+
+        }
+
+
+        const news =
+            await response.json();
+
+
+        if (
+            !Array.isArray(news) ||
+            news.length === 0
+        ) {
+
+            newsList.innerHTML = `
+                <p>No published news yet.</p>
+            `;
+
+            return;
+
+        }
+
+
+        newsList.innerHTML =
+            news.map(article => {
+
+                const date =
+                    article.createdAt
+                        ? new Date(
+                            article.createdAt
+                        ).toLocaleDateString(
+                            "en-GB",
+                            {
+                                day: "numeric",
+                                month: "long",
+                                year: "numeric"
+                            }
+                        )
+                        : "Date unavailable";
+
+
+                const imageHTML =
+                    article.image
+                        ? `
+                            <img
+                                src="${article.image}"
+                                alt="${escapeHTML(
+                                    article.title ||
+                                    "School news"
+                                )}"
+                                class="news-item-image"
+                                onerror="this.style.display='none'"
+                            >
+                        `
+                        : "";
+
+
+                return `
+
+                    <div class="news-item">
+
+                        ${imageHTML}
+
+                        <h3>
+                            ${escapeHTML(
+                                article.title
+                            )}
+                        </h3>
+
+                        <small>
+                            Published: ${date}
+                        </small>
+
+                        <p>
+                            ${escapeHTML(
+                                article.content
+                            )}
+                        </p>
+
+                        ${
+                            article.author
+                                ? `
+                                    <small>
+                                        By:
+                                        ${escapeHTML(
+                                            article.author
+                                        )}
+                                    </small>
+                                `
+                                : ""
+                        }
+
+                        <br>
+
+                        <button
+                            type="button"
+                            class="delete-button"
+                            onclick="deleteNews('${article._id}')"
+                        >
+                            Delete
+                        </button>
+
+                    </div>
+
+                `;
+
+            }).join("");
+
+
+    } catch (error) {
+
+        console.error(
+            "Load news error:",
+            error
+        );
+
+
+        newsList.innerHTML = `
+            <p>Unable to load news.</p>
+        `;
+
+    }
+
+}
+
+
+// =====================================================
+// DELETE NEWS
+// =====================================================
+
+async function deleteNews(id) {
+
+    const confirmDelete =
+        confirm(
+            "Are you sure you want to delete this news article?"
+        );
+
+
+    if (!confirmDelete) {
+
+        return;
+
+    }
+
+
+    const token = getToken();
+
+
+    if (!token) {
+
+        alert(
+            "Your admin session has expired. Please login again."
+        );
+
+        logoutAdmin();
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_URL}/${id}`,
+                {
+
+                    method: "DELETE",
+
+                    headers: {
+
+                        "Authorization":
+                            "Bearer " + token
+
+                    }
+
+                }
+            );
+
+
+        const responseText =
+            await response.text();
+
+
+        let data;
+
+
+        try {
+
+            data =
+                JSON.parse(responseText);
+
+        } catch {
+
+            throw new Error(
+                "The server returned an invalid response."
+            );
+
+        }
+
+
+        if (
+            response.status === 401 ||
+            response.status === 403
+        ) {
+
+            alert(
+                "Your admin session has expired. Please login again."
+            );
+
+            logoutAdmin();
+
+            return;
+
+        }
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message ||
+                "Failed to delete news."
+            );
+
+        }
+
+
+        showMessage(
+            "News article deleted successfully.",
+            "success"
+        );
+
+
+        await loadNews();
+
+
+    } catch (error) {
+
+        console.error(
+            "Delete error:",
+            error
+        );
+
+
+        showMessage(
+            "Could not delete news: " +
+            error.message,
+            "error"
+        );
+
+    }
+
+}
+
+
+// =====================================================
+// ESCAPE HTML
+// =====================================================
+
+function escapeHTML(value) {
+
+    return String(value)
+
+        .replace(/&/g, "&amp;")
+
+        .replace(/</g, "&lt;")
+
+        .replace(/>/g, "&gt;")
+
+        .replace(/"/g, "&quot;")
+
+        .replace(/'/g, "&#039;");
+
+}
+
+
+// =====================================================
+// LOGOUT
+// =====================================================
+
+function logoutAdmin() {
+
+    sessionStorage.removeItem(
+        "adminLoggedIn"
+    );
+
+    sessionStorage.removeItem(
+        "adminToken"
+    );
+
+
+    window.location.href =
+        "admin-login.html";
+
+}
+
+
+// =====================================================
+// LOAD NEWS WHEN PAGE OPENS
+// =====================================================
+
+loadNews();
+
+</script>
+
+</body>
+
+</html>

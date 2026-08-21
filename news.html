@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Latest news, announcements and updates from St. Andrew's Secondary School (UCC), Bo."
+    >
+
+    <meta
+        name="theme-color"
+        content="#123b2a"
+    >
+
+    <title>
+        News & Announcements | St. Andrew's Secondary School (UCC), Bo
+    </title>
+
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- MASTER WEBSITE CSS -->
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         TOP BAR
+         ===================================================== -->
+
+    <div class="top-bar">
+
+        <div class="container top-bar-inner">
+
+            <div class="top-bar-left">
+
+                <span>
+                    St. Andrew's Secondary School (UCC)
+                </span>
+
+                <span class="top-divider">
+                    |
+                </span>
+
+                <span>
+                    Bo, Sierra Leone
+                </span>
+
+            </div>
+
+
+            <div class="top-bar-right">
+
+                <a href="tel:+23276655441">
+                    +232 76 655441
+                </a>
+
+                <span class="top-divider">
+                    |
+                </span>
+
+                <a href="osasa.html">
+                    OSASA Alumni
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         HEADER / NAVIGATION
+         ===================================================== -->
+
+    <header
+        class="site-header"
+        id="siteHeader"
+    >
+
+        <div class="container nav-container">
+
+
+            <!-- SCHOOL BRAND -->
+
+            <a
+                href="index.html"
+                class="school-brand"
+                aria-label="St. Andrew's Secondary School home"
+            >
+
+                <div class="school-logo">
+
+                    <img
+                        src="UCC LOGO.PNG"
+                        alt="St. Andrew's Secondary School logo"
+                    >
+
+                </div>
+
+
+                <div class="school-name">
+
+                    <strong>
+                        St. Andrew's
+                    </strong>
+
+                    <span>
+                        Secondary School (UCC)
+                    </span>
+
+                    <small>
+                        Bo, Sierra Leone
+                    </small>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- MOBILE MENU BUTTON -->
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open navigation"
+                aria-expanded="false"
+            >
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+
+
+            <!-- MAIN NAVIGATION -->
+
+            <nav
+                class="main-nav"
+                id="mainNav"
+                aria-label="Main navigation"
+            >
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="about.html">
+                    About
+                </a>
+
+                <a href="academics.html">
+                    Academics
+                </a>
+
+                <a href="admissions.html">
+                    Admissions
+                </a>
+
+                <a href="student-life.html">
+                    Student Life
+                </a>
+
+                <a
+                    href="news.html"
+                    class="active"
+                >
+                    News
+                </a>
+
+                <a href="gallery.html">
+                    Gallery
+                </a>
+
+                <a href="osasa.html">
+                    OSASA
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+                <a
+                    href="admissions.html"
+                    class="nav-apply"
+                >
+                    Apply Now
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
+
+    <main>
+
+
+        <!-- =================================================
+             NEWS INTRODUCTION
+             ================================================= -->
+
+        <section
+            class="section"
+            style="padding-top:180px; padding-bottom:70px;"
+        >
+
+            <div class="container">
+
+                <div
+                    class="section-heading reveal"
+                    style="max-width:800px;"
+                >
+
+                    <p class="eyebrow dark">
+                        SCHOOL NEWS
+                    </p>
+
+                    <h2>
+                        Latest from St. Andrew's
+                    </h2>
+
+                    <p
+                        style="margin-top:20px; color:var(--text); max-width:650px;"
+                    >
+                        Stay informed about announcements,
+                        academic updates, school activities and
+                        important news from the St. Andrew's
+                        Secondary School community.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             NEWS ARTICLES
+             ================================================= -->
+
+        <section
+            class="section news-preview"
+            style="padding-top:20px;"
+        >
+
+            <div class="container">
+
+
+                <!-- NEWS WILL BE LOADED HERE -->
+
+                <div
+                    class="news-grid"
+                    id="newsContainer"
+                >
+
+                    <article
+                        class="news-card"
+                        id="newsLoading"
+                    >
+
+                        <div class="news-content">
+
+                            <span class="news-category">
+                                SCHOOL NEWS
+                            </span>
+
+                            <h3>
+                                Loading latest news...
+                            </h3>
+
+                            <p>
+                                Please wait while we retrieve
+                                the latest announcements from
+                                St. Andrew's Secondary School.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- ERROR MESSAGE -->
+
+                <div
+                    id="newsError"
+                    style="
+                        display:none;
+                        margin-top:30px;
+                        padding:30px;
+                        background:var(--white);
+                        border-left:4px solid var(--gold);
+                        box-shadow:var(--shadow-sm);
+                    "
+                >
+
+                    <p class="news-category">
+                        NEWS
+                    </p>
+
+                    <h3
+                        style="
+                            margin-top:10px;
+                            font-family:var(--font-display);
+                        "
+                    >
+                        News is temporarily unavailable.
+                    </h3>
+
+                    <p
+                        style="
+                            margin-top:10px;
+                            color:var(--text);
+                        "
+                    >
+                        We are unable to retrieve the latest
+                        announcements at the moment. Please try again later.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             SCHOOL COMMUNITY CTA
+             ================================================= -->
+
+        <section class="final-cta">
+
+            <div
+                class="container final-cta-content reveal"
+            >
+
+                <p class="eyebrow">
+                    ST. ANDREW'S SECONDARY SCHOOL
+                </p>
+
+                <h2>
+                    Stay connected with
+                    our school community.
+                </h2>
+
+                <p>
+                    Check this page regularly for important
+                    announcements, academic updates, school
+                    activities and community news.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a
+                        href="contact.html"
+                        class="btn btn-primary"
+                    >
+                        Contact the School
+                    </a>
+
+                    <a
+                        href="admissions.html"
+                        class="btn btn-outline"
+                    >
+                        Explore Admissions
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-grid">
+
+
+            <!-- SCHOOL -->
+
+            <div class="footer-school">
+
+                <a
+                    href="index.html"
+                    class="school-brand"
+                >
+
+                    <div class="school-logo">
+
+                        <img
+                            src="UCC LOGO.PNG"
+                            alt="St. Andrew's Secondary School logo"
+                        >
+
+                    </div>
+
+                    <div class="school-name">
+
+                        <strong>
+                            St. Andrew's
+                        </strong>
+
+                        <span>
+                            Secondary School (UCC)
+                        </span>
+
+                        <small>
+                            Bo, Sierra Leone
+                        </small>
+
+                    </div>
+
+                </a>
+
+
+                <p>
+                    Nurturing excellence, character and
+                    leadership since 1954.
+                </p>
+
+            </div>
+
+
+
+            <!-- QUICK LINKS -->
+
+            <div class="footer-column">
+
+                <h4>
+                    Explore
+                </h4>
+
+                <a href="about.html">
+                    About Us
+                </a>
+
+                <a href="academics.html">
+                    Academics
+                </a>
+
+                <a href="admissions.html">
+                    Admissions
+                </a>
+
+                <a href="student-life.html">
+                    Student Life
+                </a>
+
+            </div>
+
+
+
+            <!-- COMMUNITY -->
+
+            <div class="footer-column">
+
+                <h4>
+                    Community
+                </h4>
+
+                <a href="news.html">
+                    News
+                </a>
+
+                <a href="gallery.html">
+                    Gallery
+                </a>
+
+                <a href="osasa.html">
+                    OSASA
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+            </div>
+
+
+
+            <!-- CONTACT -->
+
+            <div class="footer-column">
+
+                <h4>
+                    Contact
+                </h4>
+
+                <p>
+                    Coronation Field
+                    <br>
+                    Bo, Sierra Leone
+                </p>
+
+                <a href="tel:+23276655441">
+                    +232 76 655441
+                </a>
+
+                <a href="contact.html">
+                    Send an enquiry
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="container footer-bottom">
+
+            <p>
+
+                ©
+
+                <span data-current-year>
+                    2026
+                </span>
+
+                St. Andrew's Secondary School (UCC), Bo.
+                All Rights Reserved.
+
+            </p>
+
+            <p>
+                School website concept.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         MASTER JAVASCRIPT
+         ===================================================== -->
+
+    <script src="main.js"></script>
+
+
+
+    <!-- =====================================================
+         NEWS BACKEND JAVASCRIPT
+         ===================================================== -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            loadNews
+        );
+
+
+        async function loadNews() {
+
+            const newsContainer =
+                document.getElementById(
+                    "newsContainer"
+                );
+
+            const newsError =
+                document.getElementById(
+                    "newsError"
+                );
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        "http://localhost:5000/api/news"
+                    );
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "News API returned an error."
+                    );
+
+                }
+
+
+                const news =
+                    await response.json();
+
+
+                console.log(
+                    "News received from backend:",
+                    news
+                );
+
+
+                /*
+                 * Remove loading message
+                 */
+
+                newsContainer.innerHTML = "";
+
+
+                /*
+                 * No news
+                 */
+
+                if (
+                    !Array.isArray(news) ||
+                    news.length === 0
+                ) {
+
+                    newsContainer.innerHTML = `
+
+                        <article class="news-card">
+
+                            <div class="news-content">
+
+                                <span class="news-category">
+                                    SCHOOL NEWS
+                                </span>
+
+                                <h3>
+                                    No news announcements yet.
+                                </h3>
+
+                                <p>
+                                    New announcements from
+                                    St. Andrew's Secondary School
+                                    will appear here.
+                                </p>
+
+                            </div>
+
+                        </article>
+
+                    `;
+
+                    return;
+
+                }
+
+
+                /*
+                 * Display every news article
+                 */
+
+                news.forEach(article => {
+
+                    const card =
+                        document.createElement(
+                            "article"
+                        );
+
+                    card.className =
+                        "news-card reveal visible";
+
+
+                    /*
+                     * NEWS IMAGE
+                     */
+          /*
+ * NEWS IMAGE
+ */
+
+if (article.image && article.image.trim() !== "") {
+
+    const imageWrapper =
+        document.createElement("div");
+
+    imageWrapper.className = "news-image";
+
+
+    const image =
+        document.createElement("img");
+
+    image.src = article.image;
+
+    image.alt =
+        article.title ||
+        "St. Andrew's Secondary School news";
+
+
+    image.loading = "lazy";
+
+
+    image.onerror = function () {
+
+        console.error(
+            "News image failed to load:",
+            article.image.substring(0, 100)
+        );
+
+        imageWrapper.style.display = "none";
+
+    };
+
+
+    imageWrapper.appendChild(image);
+
+    card.appendChild(imageWrapper);
+
+}
+
+
+                    /*
+                     * NEWS CONTENT
+                     */
+
+                    const content =
+                        document.createElement(
+                            "div"
+                        );
+
+                    content.className =
+                        "news-content";
+
+
+                    /*
+                     * CATEGORY
+                     */
+
+                    const category =
+                        document.createElement(
+                            "span"
+                        );
+
+                    category.className =
+                        "news-category";
+
+                    category.textContent =
+                        article.category ||
+                        "SCHOOL NEWS";
+
+
+                    /*
+                     * TITLE
+                     */
+
+                    const title =
+                        document.createElement(
+                            "h3"
+                        );
+
+                    title.textContent =
+                        article.title ||
+                        "School Announcement";
+
+
+                    /*
+                     * DATE
+                     */
+
+                    const date =
+                        document.createElement(
+                            "p"
+                        );
+
+                    date.style.fontSize =
+                        "0.72rem";
+
+                    date.style.color =
+                        "var(--muted)";
+
+                    date.style.marginTop =
+                        "8px";
+
+
+                    if (article.createdAt) {
+
+                        date.textContent =
+                            new Date(
+                                article.createdAt
+                            ).toLocaleDateString(
+                                "en-GB",
+                                {
+                                    day: "numeric",
+                                    month: "long",
+                                    year: "numeric"
+                                }
+                            );
+
+                    }
+
+
+                    /*
+                     * CONTENT
+                     */
+
+                    const text =
+                        document.createElement(
+                            "p"
+                        );
+
+                    text.textContent =
+                        article.content ||
+                        "No additional information available.";
+
+
+                    /*
+                     * AUTHOR
+                     */
+
+                    const author =
+                        document.createElement(
+                            "p"
+                        );
+
+                    author.style.marginTop =
+                        "15px";
+
+                    author.style.fontSize =
+                        "0.75rem";
+
+                    author.style.fontWeight =
+                        "600";
+
+                    author.style.color =
+                        "var(--forest)";
+
+                    author.textContent =
+                        "By " +
+                        (
+                            article.author ||
+                            "St. Andrew's Secondary School"
+                        );
+
+
+                    /*
+                     * ADD EVERYTHING TO CONTENT
+                     */
+
+                    content.appendChild(
+                        category
+                    );
+
+                    content.appendChild(
+                        title
+                    );
+
+
+                    if (date.textContent) {
+
+                        content.appendChild(
+                            date
+                        );
+
+                    }
+
+
+                    content.appendChild(
+                        text
+                    );
+
+                    content.appendChild(
+                        author
+                    );
+
+
+                    /*
+                     * ADD CONTENT TO CARD
+                     */
+
+                    card.appendChild(
+                        content
+                    );
+
+
+                    /*
+                     * ADD CARD TO PAGE
+                     */
+
+                    newsContainer.appendChild(
+                        card
+                    );
+
+                });
+
+
+            } catch (error) {
+
+                console.error(
+                    "News loading error:",
+                    error
+                );
+
+
+                newsContainer.innerHTML = "";
+
+
+                newsError.style.display =
+                    "block";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
